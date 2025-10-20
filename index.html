@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दिवाली की शुभकामनाएँ</title>
+    <!-- धार्मिक थीम के लिए गूगल फॉन्ट -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            background: linear-gradient(170deg, #0d011c, #2c0e3a, #1a0429);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+            position: relative;
+        }
+        .fireworks {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+        
+        /* यह विस्फोट के कणों का स्टाइल है */
+        .particle {
+            position: absolute; width: 5px; height: 5px;
+            background-color: #ffc107; border-radius: 50%;
+            opacity: 1;
+            animation: explode 1.2s ease-out forwards;
+        }
+
+        /* यह रॉकेट का स्टाइल है */
+        .rocket {
+            position: absolute;
+            width: 3px;
+            height: 20px;
+            background: linear-gradient(gold, orangered);
+            border-radius: 2px;
+            box-shadow: 0 0 10px gold;
+            /* ऊपर जाने का एनिमेशन */
+            animation: fly 1.5s ease-in forwards;
+        }
+        
+        @keyframes explode {
+            0% { transform: scale(0.1); opacity: 1; }
+            100% { transform: scale(1.8) translate(var(--x), var(--y)); opacity: 0; }
+        }
+        
+        /* रॉकेट के ऊपर जाने का कीफ़्रेम */
+        @keyframes fly {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-80vh); opacity: 0; }
+        }
+
+        .container {
+            background: rgba(12, 5, 20, 0.4);
+            padding: 30px; border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(255, 193, 7, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 193, 7, 0.5);
+            text-align: center; max-width: 500px;
+            width: 100%; z-index: 1;
+        }
+        #wishingMessage {
+            font-size: 2.2em; font-weight: bold; margin-bottom: 20px;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ffc107, 0 0 20px #ff9800, 0 0 30px #ff5722; }
+            to { text-shadow: 0 0 20px #ffc107, 0 0 30px #ff9800, 0 0 40px #ff5722, 0 0 50px #ff5722; }
+        }
+        .diwali-gif {
+            max-width: 90%; height: auto; border-radius: 15px;
+            margin-bottom: 25px; border: 4px solid #ffc107;
+            box-shadow: 0 0 20px rgba(255, 193, 7, 0.5);
+        }
+        .input-area p {
+            font-size: 1.3em; margin-bottom: 15px; color: #f0e68c;
+        }
+        #nameInput {
+            width: 80%; padding: 12px; border-radius: 30px;
+            border: 2px solid #ffc107; background-color: rgba(0, 0, 0, 0.5);
+            color: #ffffff; font-size: 1.1em; text-align: center;
+            margin-bottom: 20px;
+        }
+        #nameInput::placeholder { color: #ccc; }
+        #generateBtn {
+            padding: 12px 25px; font-size: 1.1em; font-weight: bold;
+            cursor: pointer; border: none; border-radius: 30px;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: #fff; transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            display: inline-flex; align-items: center;
+            justify-content: center; gap: 10px;
+        }
+        #generateBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        #generateBtn svg {
+            width: 24px; height: 24px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="fireworks"></div>
+
+    <div class="container">
+        <h1 id="wishingMessage">Happy Diwali</h1>
+       
+<!-- मार्क: विकल्प 3 - एक और अच्छा विकल्प -->
+<img src="content://media/external/downloads/1000052995" alt="Happy Diwali Diya" class="diwali-gif">        
+
+
+        <div class="input-area">
+            <p>अपना नाम लिखें और शुभकामनाएँ भेजें:</p>
+            <input type="text" id="nameInput" placeholder="अपना नाम यहाँ लिखें">
+            
+            <button id="generateBtn">
+                <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M12.04 2.01c-5.52 0-9.99 4.47-9.99 9.99 0 1.77.46 3.45 1.28 4.92L2 22l5.13-1.34c1.43.78 3.06 1.21 4.81 1.21h.01c5.52 0 9.99-4.47 9.99-9.99s-4.47-9.99-9.99-9.99zM12.04 20.12h-.01c-1.55 0-3.05-.4-4.38-1.15l-.31-.18-3.26.85.87-3.18-.2-.33c-.8-1.33-1.23-2.84-1.23-4.41 0-4.41 3.58-7.99 7.99-7.99s7.99 3.58 7.99 7.99-3.59 7.99-7.99 7.99zm4.49-5.73c-.26-.13-1.56-.77-1.8-0.86-.24-.09-.42-.13-.59.13-.17.26-.68.86-.83 1.03-.15.17-.3.19-.56.06s-1.09-.4-2.08-1.28c-.77-.69-1.29-1.54-1.44-1.8c-.15-.26-.02-.4.11-.53.12-.12.26-.31.39-.47s.17-.26.26-.44c.09-.17.04-.31-.02-.44s-.59-1.42-.81-1.95c-.22-.53-.44-.45-.59-.46-.14-.01-.31-.01-.48-.01s-.42.06-.64.31c-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.73 2.65 4.19 3.72.59.26 1.05.41 1.41.52.6.19 1.14.16 1.56.1.48-.07 1.56-.64 1.78-1.25.22-.61.22-1.14.15-1.25-.07-.12-.26-.19-.52-.32z"/></svg>
+                <span>WhatsApp पर शेयर करें</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('from')) {
+                const senderName = urlParams.get('from');
+                document.getElementById('wishingMessage').textContent = `Happy Diwali, ${senderName} की तरफ से!`;
+            }
+        };
+
+        document.getElementById('generateBtn').addEventListener('click', function() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (name === "") {
+                alert("कृपया अपना नाम लिखें!");
+                return;
+            }
+
+            const baseUrl = window.location.href.split('?')[0];
+            const newUrl = `${baseUrl}?from=${encodeURIComponent(name)}`;
+            const message = `${name} आपको दिवाली की शुभकामनाएँ भेज रहे हैं! 🪔 देखने के लिए इस लिंक पर क्लिक करें: ${newUrl}`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        });
+        
+        // --- नया रॉकेट वाला फायरक्रैकर इफ़ेक्ट ---
+        const fireworksContainer = document.querySelector('.fireworks');
+
+        function createExplosion(x, y) {
+            const particleCount = 120;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // विस्फोट उसी जगह होगा जहाँ रॉकेट पहुँचा
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                
+                const colors = ['#ffc107', '#ff9800', '#ff5722', '#ffffff', '#f44336', '#e91e63'];
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // कणों को अलग-अलग दिशा में फैलाएँ
+                particle.style.setProperty('--x', `${(Math.random() - 0.5) * 600}px`);
+                particle.style.setProperty('--y', `${(Math.random() - 0.5) * 600}px`);
+                
+                fireworksContainer.appendChild(particle);
+
+                setTimeout(() => { particle.remove(); }, 1200);
+            }
+        }
+
+        function launchRocket() {
+            const rocket = document.createElement('div');
+            rocket.className = 'rocket';
+
+            // रॉकेट को स्क्रीन पर रैंडम जगह से लॉन्च करें
+            const startX = Math.random() * window.innerWidth;
+            rocket.style.left = `${startX}px`;
+            rocket.style.bottom = '0'; // हमेशा नीचे से शुरू होगा
+
+            const animDuration = 1000 + Math.random() * 800; // हर रॉकेट की स्पीड अलग
+            rocket.style.animationDuration = `${animDuration}ms`;
+
+            fireworksContainer.appendChild(rocket);
+
+            // जब रॉकेट का एनिमेशन खत्म हो, तब विस्फोट करें
+            setTimeout(() => {
+                const rect = rocket.getBoundingClientRect();
+                // विस्फोट ऊपर की तरफ होगा
+                createExplosion(rect.left, rect.top);
+                rocket.remove();
+            }, animDuration);
+        }
+
+        // हर 400 मिलीसेकंड में एक नया रॉकेट लॉन्च करें
+        setInterval(launchRocket, 400);
+    </script>
+</<body><script async="async" data-cfasync="false" src="//pl27567545.effectivegatecpm.com/6a68d21158ca450d687c2c5a646dfa99/invoke.js"></script>
+<div id="container-6a68d21158ca450d687c2c5a646dfa99"></div></body>
+</html>
